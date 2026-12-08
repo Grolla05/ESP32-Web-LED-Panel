@@ -227,6 +227,10 @@ def checar(fios, flags, simbolos, textos_px):
         ligado = (x, y) in pontos_flag or any(ponto_no_segmento((x, y), f) for f in fios)
         if not ligado:
             avisos.append(f"pino '{nome or '?'}' em ({x},{y}) sem ligação")
+    # rótulo de rede colado direto no pino (sem fio): no LTspice o texto encavala no símbolo
+    for x, y, nome in flags:
+        if nome != "0" and (x, y) in pontos_pino and not any(ponto_no_segmento((x, y), f) for f in fios):
+            avisos.append(f"rótulo '{nome}' colado no pino em ({x},{y}): use um fio de >= 32 até o rótulo")
     # símbolos sobrepostos
     caixas = [(s["inst"], bbox_simbolo(s)) for s in simbolos]
     for i in range(len(caixas)):
