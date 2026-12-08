@@ -1,0 +1,21 @@
+Quem manda no LED: o celular ou o botão da bancada? 💡
+
+Segundo projeto da minha série com ESP32: um painel web para controlar o brilho de um LED, com um potenciômetro físico disputando o controle.
+
+O que tem no projeto:
+• Servidor HTTP no ESP32 com página de slider (POST /led?duty=) e sincronização por GET /state
+• PWM com a API LEDC nova do core 3.x e correção gama, para o brilho parecer linear ao olho
+• Potenciômetro no ADC1 com média móvel e zonas mortas nas pontas
+• Árbitro manual × remoto com histerese: a web assume, e o pot só retoma o controle se for girado de verdade
+• Validação do parâmetro vindo da rede (nada de duty=999 ou duty=abc)
+• Lógica separada do hardware, com 32 testes automatizados (Unity) rodando no PC
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me chamou atenção: sem histerese, o ruído do ADC fazia o modo trocar sozinho o tempo todo. A solução foi guardar a posição do pot no momento do comando web e só devolver o controle quando ele se afastar mais que um limiar.
+
+Código e esquemático no GitHub: https://github.com/Grolla05/ESP32-Web-LED-Panel
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Embedded #PWM #WebServer #EngenhariaDeControleEAutomação #Maker #Portfólio
